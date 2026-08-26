@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>AITE - Login</title>
+<link rel="icon" type="image/x-icon" href="AITE_LOGO.png">
+<link rel="stylesheet" href= "https://unpkg.com/aos@2.3.4/dist/aos.css">
+    <link rel="stylesheet"  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.0/css/all.min.css">
+
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <div class="page">
+
+        <!-- LEFT SIDE -->
+        <div class="welcome-section">
+
+            <div class="welcome-overlay">
+
+                <div class="welcome-content">
+
+                    <h1>
+                        Welcome to AITE<br>
+                        Tuition Fee<br>
+                        Digital Payment
+                    </h1>
+
+                    <h2 class="system-title">AITE Tuition Fee Digital Payment System</h2>
+
+                    <p class="system-desc">
+                        A simple and secure way for AITE Senior High School students
+                        to view, track, and pay their tuition fees online.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="login-section">
+
+            <a href="admin.html" class="admin-portal-link">
+                <i class="fa-solid fa-user-shield"></i>
+                Admin Portal
+            </a>
+
+            <div class="login-box" >
+
+                <img src="AITE_LOGO.png"class="logo"alt="AITE Logo">
+
+                <p class="command">Login to your account</p>
+                <form id="loginForm">
+                    <div class="input-box">
+
+                        <label for="email">Email</label>
+
+                        <input type="email" id="email" name="email" placeholder="Enter your email" required>
+
+                    </div>
+
+
+             
+                    <div class="input-box">
+
+                        <label for="password">Password</label>
+
+                        <div class="password-container">
+
+                            <input  type="password" id="password" name="password" placeholder="Enter your password"  required>
+
+                            <span class="password-icon" onclick="togglePassword('password', 'passwordIcon')">
+
+                                <i id="passwordIcon" class="fa-solid fa-eye">
+                                </i>
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <p id="errorMessage"></p>
+                    <button type="submit">LOGIN</button>
+
+                </form>
+
+
+                <p class="signup-text">
+
+                    Don't have an account?
+
+                    <a href="index.html">
+                        Sign Up
+                    </a>
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <script
+        src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.0/js/all.min.js">
+    </script>
+    <script src="login.js"></script>
+<script>
+AOS.init({
+    duration: 1000,
+    once: true,
+    offset: 120
+});
+</script>
+
+</body>
+
+</html>

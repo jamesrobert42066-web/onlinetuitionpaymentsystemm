@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>AITE - Admin</title>
+<link rel="icon" type="image/x-icon" href="AITE_LOGO.png">
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.0/css/all.min.css">
+
+    <link rel="stylesheet"
+          href="style.css">
+
+</head>
+
+<body>
+
+<div class="page" id="adminLoginPage">
+
+   
+    <div class="welcome-section">
+
+        <div class="welcome-overlay">
+
+            <h1>
+                AITE Admin<br>
+                Payment<br>
+                Monitoring
+            </h1>
+
+        </div>
+
+    </div>
+
+
+   
+    <div class="login-section">
+
+        <div class="login-box">
+
+            <img
+                src="AITE_LOGO.png"
+                class="logo"
+                alt="AITE Logo">
+
+            <p class="subtitle">
+             Login
+            </p>
+
+
+            <form id="adminLoginForm">
+
+               
+                <div class="input-box">
+
+                    <label for="adminEmail"> Email</label>
+
+                    <input type="email" id="adminEmail" placeholder="Enter admin email" required>
+
+                </div>
+                <div class="input-box">
+
+                    <label for="adminPassword"> Password </label>
+
+                    <div class="password-container">
+
+                        <input type="password" id="adminPassword" placeholder="Enter admin password" required>
+
+                        <span
+                            class="password-icon"
+                            onclick="togglePassword('adminPassword', 'adminPasswordIcon')"> <i id="adminPasswordIcon" class="fa-solid fa-eye">
+                            </i>
+
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <p id="adminLoginError"></p>
+
+
+                <button type="submit"> LOGIN  </button>
+
+            </form>
+        </div>
+    </div>
+</div>
+<div class="dashboard-page"
+     id="adminDashboardPage"
+     style="display:none;">
+    <aside class="dashboard-sidebar">
+        <div class="dashboard-logo">
+            <img src="AITE_LOGO.png">
+            <h2>AITE</h2>
+            <p>Admin Panel</p>
+
+        </div>
+
+
+        <nav class="dashboard-nav"><a href="#" class="active"><i class="fa-solid fa-chart-line"></i> Overview</a><a href="#studentsTable"> <i class="fa-solid fa-users"></i>Students</a><a href="#contact"> <i class="fa-solid fa-headset"></i>Contact Us</a>
+
+        </nav>
+
+
+        <button class="logout-button"
+                onclick="adminLogout()">
+
+            <i class="fa-solid fa-right-from-bracket"></i>
+
+            Logout
+
+        </button>
+
+    </aside>
+
+
+
+    <!-- MAIN -->
+
+    <main class="dashboard-main">
+
+
+        <header class="dashboard-header">
+
+            <div>
+
+                <h1>
+                    Student Payment Monitoring
+                </h1>
+
+                <p>
+                    Overview of every registered student and their tuition payments
+                </p>
+
+            </div>
+
+
+            <div class="header-logo">
+
+                <img src="AITE_LOGO.png"
+                     alt="AITE Logo">
+
+            </div>
+
+        </header>
+
+        <section class="fee-cards">
+
+            <div class="fee-card total-fee">
+
+                <div class="fee-icon">
+                    <i class="fa-solid fa-users"></i>
+                </div>
+
+                <div>
+                    <p>Total Students</p>
+                    <h2 id="adminTotalStudents">0</h2>
+                    <span>Registered accounts</span>
+                </div>
+
+            </div>
+
+
+            <div class="fee-card paid-fee">
+
+                <div class="fee-icon">
+                    <i class="fa-solid fa-sack-dollar"></i>
+                </div>
+
+                <div>
+                    <p>Total Collected</p>
+                    <h2 id="adminTotalCollected">₱0</h2>
+                    <span>All payments received</span>
+                </div>
+
+            </div>
+
+
+            <div class="fee-card balance-fee">
+
+                <div class="fee-icon">
+                    <i class="fa-solid fa-wallet"></i>
+                </div>
+
+                <div>
+                    <p>Total Outstanding</p>
+                    <h2 id="adminTotalOutstanding">₱0</h2>
+                    <span>Remaining balances</span>
+                </div>
+
+            </div>
+
+        </section>
+        <section class="dashboard-content"
+                  style="grid-template-columns: 1fr;">
+
+            <div class="dashboard-card"
+                 id="studentsTable">
+
+                <div class="card-header">
+
+                    <div>
+
+                        <h2>
+                            Registered Students
+                        </h2>
+
+                        <p>
+                            Click "View" to see a student's full payment history
+                        </p>
+
+                    </div>
+
+                    <i class="fa-solid fa-table-list"></i>
+
+                </div>
+
+
+                <div class="admin-toolbar">
+
+                    <div class="admin-search">
+
+                        <i class="fa-solid fa-magnifying-glass"></i>
+
+                        <input
+                            type="text"
+                            id="adminSearchInput"
+                            placeholder="Search by name, Student ID, or email...">
+
+                    </div>
+
+
+                    <select id="adminStatusFilter">
+                        <option value="">All Statuses</option>
+                        <option value="paid">Fully Paid</option>
+                        <option value="partial">Partial</option>
+                        <option value="unpaid">Unpaid</option>
+                    </select>
+
+                </div>
+
+
+                <div class="admin-table-wrapper">
+
+                    <table class="admin-table">
+
+                        <thead>
+
+                            <tr>
+                                <th>Student ID</th>
+                                <th>Name</th>
+                                <th>Course</th>
+                                <th>Year</th>
+                                <th>Section</th>
+                                <th>Paid</th>
+                                <th>Balance</th>
+                                <th>Status</th>
+                                <th></th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="adminStudentsBody"></tbody>
+
+                    </table>
+
+                </div>
+
+
+                <p class="empty-state"
+                   id="adminEmptyState"
+                   style="display:none;">
+
+                    <i class="fa-solid fa-user-slash"></i>
+
+                    No students match your search.
+
+                </p>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =========================
+             CONTACT US
+        ========================== -->
+
+        <section class="dashboard-content"
+                  id="contact"
+                  style="grid-template-columns: 1fr;">
+
+            <div class="dashboard-card contact-card">
+
+                <div class="card-header">
+
+                    <div>
+
+                        <h2>
+                            Contact Us
+                        </h2>
+
+                        <p>
+                            Reach the AITE Finance / Registrar's Office
+                        </p>
+
+                    </div>
+
+                    <i class="fa-solid fa-headset"></i>
+
+                </div>
+
+
+                <div class="contact-us">
+
+                    <p class="contact-us-title">
+                        <i class="fa-solid fa-headset"></i> AITE Support
+                    </p>
+
+                    <p class="contact-us-number">
+                        <i class="fa-solid fa-phone"></i>
+                        <a href="tel:+639209134795">0920 913 4795</a>
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+
+<!-- =========================================
+     STUDENT PAYMENT DETAILS MODAL
+========================================== -->
+
+<div class="modal-overlay"
+     id="adminStudentModalOverlay">
+
+    <div class="modal-box"
+         style="max-width:520px;">
+
+        <div class="modal-close"
+             onclick="closeAdminStudentModal()">
+
+            <i class="fa-solid fa-xmark"></i>
+
+        </div>
+
+
+        <div class="modal-header">
+
+            <h2 id="adminModalStudentName">
+                Student
+            </h2>
+
+            <p id="adminModalStudentMeta">
+                -
+            </p>
+
+        </div>
+
+
+        <div class="balance-note">
+
+            <span>Paid / Total</span>
+
+            <strong id="adminModalPaidTotal">
+                ₱0 / ₱20,000
+            </strong>
+
+        </div>
+
+
+        <h3 style="margin:20px 0 12px;font-size:14px;color:#321044;">
+            Payment History
+        </h3>
+
+        <div class="receipt-list"
+             id="adminModalReceiptList"></div>
+
+    </div>
+
+</div>
+
+
+<!-- FONT AWESOME -->
+<script
+    src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.0/js/all.min.js">
+</script>
+
+
+<script src="login.js"></script>
+
+</body>
+
+</html>

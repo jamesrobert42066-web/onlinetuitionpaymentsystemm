@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AITE - Sign Up</title>
+<link rel="icon" type="image/x-icon" href="AITE_LOGO.png">
+    <link rel="stylesheet"href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.0/css/all.min.css">
+
+   <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="page">
+
+  
+
+    <div class="welcome-section">
+
+        <div class="welcome-overlay">
+
+            <div class="welcome-content">
+
+                <h1>
+                    Welcome to AITE<br>
+                    Tuition Fee<br>
+                    Digital Payment
+                </h1>
+
+                <h2 class="system-title">AITE Tuition Fee Digital Payment System</h2>
+
+                <p class="system-desc">
+                    Create an account to view your tuition balance, make payments,
+                    and keep track of your receipts anytime, anywhere.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+   
+
+    <div class="login-section">
+
+        <a href="admin.html" class="admin-portal-link">
+            <i class="fa-solid fa-user-shield"></i>
+            Admin Portal
+        </a>
+
+        <div class="login-box">
+
+            <img
+                src="AITE_LOGO.png"
+                class="logo"
+                alt="AITE Logo">
+
+            <p class="subtitle">
+                Sign Up
+            </p>
+
+
+            <form id="signupForm">
+
+           
+
+                <div class="input-box">
+
+                    <label for="signupName"></label>
+
+                    <input type="text" id="signupName" placeholder="Enter your full name" required>
+
+                </div>
+
+
+                <!-- EMAIL -->
+
+                <div class="input-box">
+
+                    <label for="signupEmail">
+                        Email
+                    </label>
+
+                    <input type="email" id="signupEmail" placeholder="Enter your email" required>
+
+                </div>
+
+
+               
+
+                <div class="input-box">
+
+                    <label for="signupPassword">
+                        Password
+                    </label>
+
+                    <div class="password-container">
+
+                        <input type="password" id="signupPassword" placeholder="Create a password" required>
+
+                        <span class="password-icon" onclick="togglePassword('signupPassword', 'signupPasswordIcon')"><i class="fa-solid fa-eye" id="signupPasswordIcon"></i></span>
+
+                    </div>
+
+                </div>
+
+
+               
+
+                <div class="input-box">
+
+                    <label for="confirmPassword">Confirm Password</label>
+
+                    <div class="password-container">
+
+                        <input type="password" id="confirmPassword" placeholder="Confirm your password" required><span class="password-icon" onclick="togglePassword('confirmPassword', 'confirmPasswordIcon')">
+                            <i class="fa-solid fa-eye" id="confirmPasswordIcon"> </i></span>
+
+                    </div>
+
+                </div>
+
+
+                <p id="signupError"></p>
+
+
+                <button type="submit">SIGN UP</button>
+
+            </form>
+
+
+            <p class="signup-text">Already have an account?<a href="login.html">Login</a></p>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script src="login.js"></script>
+
+</body>
+</html>

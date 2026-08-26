@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>AITE - Student Information</title>
+
+<link rel="icon" type="image/x-icon" href="AITE_LOGO.png">
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.0/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+
+<body>
+<div class="root">
+    <h1 class="title">
+        AITE Student Registration
+    </h1>
+
+ 
+    <div class="infocontainer">
+
+        <div class="login-box">
+
+            <img
+                src="AITE_LOGO.png"
+                class="logo"
+                alt="AITE Logo">
+
+
+            <p class="command">Enter your student information</p>
+
+
+            <form id="studentInfoForm">
+
+
+               
+
+                <div class="input-box">
+
+                    <label for="studentID">Student ID</label>
+                    <input type="text" id="studentID" readonly>
+                </div>
+
+
+           
+
+                <div class="input-box">
+
+                    <label for="studentName">Full Name</label>
+
+                    <input type="text"id="studentName"
+                        readonly>
+
+                </div>
+
+
+              
+
+                <div class="input-box">
+
+                    <label for="studentEmail">Email</label>
+
+                    <input  type="email" id="studentEmail" readonly>
+
+                </div>
+
+
+          
+
+                <div class="input-box">
+
+                    <label for="elective">Elective </label>
+
+                    <input  type="text"   id="elective"  placeholder="example: ICT/IA/ABM" required>
+
+                </div>
+
+
+             
+
+                <div class="input-box">
+
+                    <label for="yearLevel">Year Level</label>
+
+                    <select id="yearLevel" required> <option value="">Select Year Level</option> <option value="Grade 11">Grade 11</option>  <option value="Grade 12">Grade 12</option>  </select>
+
+                </div>
+
+
+        
+
+                <div class="input-box">
+
+                    <label for="section">
+                        Section
+                    </label>
+
+                    <input  type="text" id="section" placeholder="example: 11/Techpro" required>
+
+                </div>
+
+
+               
+
+                <div class="input-box">
+
+                    <label for="contact">  Contact Number </label>
+
+                    <input type="tel"id="contact"placeholder="Enter your contact number" required>
+
+                </div>
+
+
+                <p id="infoError"></p>
+
+
+                <button type="submit"> COMPLETE REGISTRATION </button>
+
+
+            </form>
+
+        </div>
+
+    </div>
+</div>
+
+    <script src="login.js"></script>
+
+</body>
+
+</html>
